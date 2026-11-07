@@ -2,25 +2,11 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+To run the application, make sure you are in the backend directory.
 
-```bash
-npm run dev 
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run 
 
-to run backend, cd to backend then:
-
-.\mvnw.cmd spring-boot:run
-
-server is at: 
-
-http://localhost:8080/
+.\mvnw.cmd javafx:run
 
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
