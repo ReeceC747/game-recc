@@ -1,4 +1,4 @@
-package com.gamerecc.backend.desktop.Controller;
+package com.gamerecc.backend.desktop.controller;
 
 import javafx.scene.control.Label;
 import com.gamerecc.backend.service.GameCatalogService;

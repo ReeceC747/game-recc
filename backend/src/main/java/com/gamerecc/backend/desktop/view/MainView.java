@@ -1,6 +1,6 @@
 package com.gamerecc.backend.desktop.view;
 
-import com.gamerecc.backend.desktop.Controller.RecommendationController;
+import com.gamerecc.backend.desktop.controller.RecommendationController;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
