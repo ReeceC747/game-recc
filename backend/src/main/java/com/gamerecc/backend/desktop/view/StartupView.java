@@ -26,7 +26,10 @@ public class StartupView
         //When the user hits Enter on the API key field prompt
         keyField.setOnAction(event -> controller.verifyKey(keyField.getText(), statusLabel, onSuccess));
 
-        submitButton.setOnAction(event -> controller.verifyKey(keyField.getText(), statusLabel, onSuccess));
+        submitButton.setOnAction(event -> 
+            controller.verifyKey(keyField.getText(), statusLabel, onSuccess
+        
+        ));
 
         root.setAlignment(Pos.CENTER);
         root.getChildren().addAll(

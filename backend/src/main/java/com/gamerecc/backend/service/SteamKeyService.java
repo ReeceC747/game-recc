@@ -29,6 +29,14 @@ public class SteamKeyService
      */
     public boolean verifyKey(String apiKey) throws IOException, InterruptedException
     {
+
+        apiKey = apiKey.strip();
+
+        if(!apiKey.matches("[a-fA-F0-9]{32}"))
+        {
+            return false;
+        }
+
         //ID from valves example
         String url = String.format("https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/?key=%s&steamids=76561197960287930", apiKey);
 

@@ -57,6 +57,17 @@
 			<scope>runtime</scope>
 		</dependency>
 
+		<dependency>
+			<groupId>net.java.dev.jna</groupId>
+			<artifactId>jna</artifactId>
+			<version>5.18.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.java.dev.jna</groupId>
+			<artifactId>jna-platform</artifactId>
+			<version>5.18.1</version>
+		</dependency> 
 
 	</dependencies>
 
@@ -72,6 +83,9 @@
 				<version>0.0.8</version>
 				<configuration>
 					<mainClass>com.gamerecc.backend.desktop.GameReccDesktopApplication</mainClass>
+					<options>
+						<option>--enable-native-access=ALL-UNNAMED</option>
+					</options>
 				</configuration>
 			</plugin>
 		</plugins>

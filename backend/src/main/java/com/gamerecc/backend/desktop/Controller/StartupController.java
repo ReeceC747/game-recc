@@ -2,6 +2,10 @@ package com.gamerecc.backend.desktop.controller;
 
 import com.gamerecc.backend.service.SteamKeyService;
 
+import java.io.IOException;
+
+import com.gamerecc.backend.service.SteamCredentialService;
+
 import javafx.concurrent.Task;
 import javafx.scene.control.Label;
 
@@ -9,10 +13,13 @@ public class StartupController
 {
 
     private final SteamKeyService steamKeyService;
+    private final SteamCredentialService steamCredentialService;
 
-    public StartupController(SteamKeyService steamKeyService)
+    public StartupController(SteamKeyService steamKeyService, SteamCredentialService steamCredentialService)
     {
         this.steamKeyService = steamKeyService;
+        this.steamCredentialService = steamCredentialService;
+
     }
 
     /**
@@ -21,12 +28,20 @@ public class StartupController
      */
     public void verifyKey(String apiKey, Label statusLabel, Runnable onSuccess)
     {
+
         Task<Boolean> verificationTask = new Task<>() 
         {
             @Override 
             protected Boolean call() throws Exception
             {
-                return steamKeyService.verifyKey(apiKey);
+                boolean isValid = steamKeyService.verifyKey(apiKey);
+
+                if(isValid)
+                {
+                    steamCredentialService.saveKey(apiKey);
+                }
+
+                return isValid;
             }    
         };
 
@@ -36,7 +51,7 @@ public class StartupController
 
             if (isValid)
             {
-                statusLabel.setText("Steam API key is valid");
+                statusLabel.setText("Steam API key is valid and saved");
                 onSuccess.run();
             }
             else
@@ -47,7 +62,6 @@ public class StartupController
 
         verificationTask.setOnFailed(event -> {
             statusLabel.setText("could not verify Steam API key, please try again");
-            verificationTask.getException().printStackTrace();
         });
 
         Thread thread = new Thread(verificationTask);
