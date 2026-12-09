@@ -61,8 +61,6 @@ public class SteamCredentialService
 
             this.apiKey = apiKey;
 
-            System.out.println(apiKey);
-
             return Optional.of(apiKey);
         }
         else
