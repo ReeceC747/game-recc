@@ -12,6 +12,8 @@ import com.sun.jna.platform.win32.Crypt32Util;
 @Service 
 public class SteamCredentialService 
 {
+    private volatile String apiKey;
+
     /**
      * encrypts the given API key and stores it in APPDATA
      * @param apiKey
@@ -34,6 +36,8 @@ public class SteamCredentialService
         Path credentialFile = gameReccDirectory.resolve("steam-credentials.dat");
 
         Files.write(credentialFile, encryptedKey);
+
+        this.apiKey = apiKey;
     }
 
     /**
@@ -55,12 +59,26 @@ public class SteamCredentialService
 
             String apiKey = new String(apiKeyBytes, StandardCharsets.UTF_8);
 
+            this.apiKey = apiKey;
+
+            System.out.println(apiKey);
+
             return Optional.of(apiKey);
         }
         else
         {
             return Optional.empty();
         }
+    }
+
+    public String getApiKey()
+    {
+        if(apiKey == null)
+        {
+            throw new IllegalStateException("no API key in storage");
+        }
+
+        return apiKey;
     }
 
 }

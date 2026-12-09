@@ -4,7 +4,6 @@ import java.net.http.HttpClient;
 
 import org.springframework.stereotype.Service;
 
-import com.gamerecc.backend.config.SteamConfig;
 import com.gamerecc.backend.model.SteamApiResponse;
 
 import tools.jackson.databind.ObjectMapper;
@@ -15,22 +14,22 @@ import java.net.http.HttpResponse;
 import java.io.IOException;
 
 /**
- * Service class responsible for interacting with the Steam API. It uses the SteamConfig to retrieve the API key and makes HTTP requests to fetch game data.
+ * Service class responsible for interacting with the Steam API. It uses the steamCredentialService to retrieve the API key and makes HTTP requests to fetch game data.
  */
 @Service
 public class SteamService 
 {
-    private final SteamConfig steamConfig;
+    private final SteamCredentialService steamCredentialService;
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
 
     /**
-     * Constructor for SteamService. Initializes the HTTP client and object mapper, and retrieves the Steam API key from the provided SteamConfig.
-     * @param steamConfig
+     * Constructor for SteamService. Initializes the HTTP client and object mapper, and retrieves the Steam API key from the provided SteamCredentialService.
+     * @param steamCredentialService
      */
-    public SteamService(SteamConfig steamConfig)
+    public SteamService(SteamCredentialService steamCredentialService)
     {
-        this.steamConfig = steamConfig;
+        this.steamCredentialService = steamCredentialService;
         this.httpClient = HttpClient.newHttpClient();
         this.objectMapper = new ObjectMapper();
 
@@ -41,7 +40,7 @@ public class SteamService
     {
         String url = 
         "https://api.steampowered.com/IStoreService/GetAppList/v1/"
-        + "?key=" + steamConfig.getApiKey()
+        + "?key=" + steamCredentialService.getApiKey()
         + "&max_results=" + maxResults
         + "&last_appid=" + lastAppId;
 
